@@ -1,0 +1,127 @@
+<div class="validador-container">
+
+  <!-- ✅ PANTALLA DE LOGIN — visible cuando el staff NO está autenticado -->
+  <div class="staff-login" *ngIf="!web3.esStaff()">
+    <div class="login-card">
+      <div class="login-icon">🔒</div>
+      <h2>Acceso Restringido</h2>
+      <p>Esta área es exclusiva para el <strong>Personal de Seguridad</strong> autorizado por el organizador del evento.</p>
+
+      <mat-form-field appearance="outline" style="width:100%; margin-top: 16px;">
+        <mat-label>Código de acceso Staff</mat-label>
+        <input matInput [type]="mostrarCodigo ? 'text' : 'password'"
+               [(ngModel)]="codigoIngresado"
+               [disabled]="bloqueado"
+               placeholder="Ingresa el código"
+               (keyup.enter)="intentarAcceso()">
+        <button mat-icon-button matSuffix (click)="mostrarCodigo = !mostrarCodigo" type="button">
+          <mat-icon>{{ mostrarCodigo ? 'visibility_off' : 'visibility' }}</mat-icon>
+        </button>
+      </mat-form-field>
+
+      <!-- Error de código incorrecto -->
+      <div class="login-error" *ngIf="loginError && !bloqueado">
+        <mat-icon>error_outline</mat-icon>
+        <span>Código incorrecto. Intento {{ intentosFallidos }} de 5.</span>
+      </div>
+
+      <!-- Bloqueado -->
+      <div class="login-blocked" *ngIf="bloqueado">
+        <mat-icon>block</mat-icon>
+        <span>Demasiados intentos fallidos. Contacta al organizador.</span>
+      </div>
+
+      <button mat-flat-button class="login-btn" (click)="intentarAcceso()"
+              [disabled]="!codigoIngresado || bloqueado">
+        <mat-icon>login</mat-icon> Ingresar como Staff
+      </button>
+
+      <p class="login-hint">¿Eres fan? <a routerLink="/">Ve al Catálogo</a></p>
+    </div>
+  </div>
+
+  <!-- ✅ PANTALLA DEL VALIDADOR — visible solo cuando el staff está autenticado -->
+  <ng-container *ngIf="web3.esStaff()">
+    <div class="header">
+      <div>
+        <h2>Control de Acceso Staff 🔒</h2>
+        <p>Pega el código copiado desde "Mis Boletos". El sistema verifica la firma criptográfica y la blockchain.</p>
+      </div>
+      <button mat-stroked-button color="warn" (click)="web3.cerrarSesionStaff()">
+        <mat-icon>logout</mat-icon> Salir
+      </button>
+    </div>
+
+    <mat-card class="scanner-card">
+      <mat-card-content>
+        <div class="input-section">
+          <mat-form-field appearance="outline" style="width: 100%;">
+            <mat-label>Datos del Código QR (Simulación de escaneo)</mat-label>
+            <input matInput [(ngModel)]="datosEscaneados"
+                   placeholder="Ej: a3f2b1c4d5e6f7a8.0x934c...f182.1.1.b9c0d1e2"
+                   (keyup.enter)="validarAcceso()">
+            <mat-icon matPrefix>qr_code_scanner</mat-icon>
+          </mat-form-field>
+
+          <div class="action-buttons">
+            <button mat-flat-button color="primary" (click)="validarAcceso()"
+                    [disabled]="!datosEscaneados || isProcessing">
+              <mat-icon *ngIf="!isProcessing">verified</mat-icon>
+              <mat-icon *ngIf="isProcessing">sync</mat-icon>
+              {{ isProcessing ? 'Validando...' : 'Validar Entrada' }}
+            </button>
+            <button mat-stroked-button color="warn" (click)="limpiar()" [disabled]="isProcessing">
+              <mat-icon>clear</mat-icon> Limpiar
+            </button>
+          </div>
+        </div>
+
+        <div class="result-section" *ngIf="resultadoValidacion !== 'pendiente' && !isProcessing">
+
+          <!-- ACCESO VÁLIDO -->
+          <div class="result-box valido" *ngIf="resultadoValidacion === 'valido'">
+            <div class="concert-banner" *ngIf="detallesBoleto?.img">
+              <img [src]="detallesBoleto.img" alt="banner evento" class="concert-img">
+              <div class="concert-overlay">
+                <mat-icon class="check-icon">check_circle</mat-icon>
+                <span class="acceso-label">¡Acceso Permitido!</span>
+              </div>
+            </div>
+            <div class="concert-info">
+              <h3 class="concert-title">{{ detallesBoleto?.titulo }}</h3>
+              <p class="concert-meta">
+                <mat-icon style="font-size:16px;vertical-align:middle;">calendar_today</mat-icon>
+                {{ detallesBoleto?.fecha }} &nbsp;•&nbsp;
+                <mat-icon style="font-size:16px;vertical-align:middle;">location_on</mat-icon>
+                {{ detallesBoleto?.lugar }}
+              </p>
+            </div>
+            <div class="ticket-details">
+              <div class="detail-row">
+                <span class="detail-label"><mat-icon>account_balance_wallet</mat-icon> Wallet</span>
+                <span class="detail-value mono">{{ detallesBoleto?.wallet }}</span>
+              </div>
+              <div class="detail-row">
+                <span class="detail-label"><mat-icon>confirmation_number</mat-icon> Boleto</span>
+                <span class="detail-value">#{{ detallesBoleto?.numeroBoleto }}</span>
+              </div>
+              <div class="detail-row">
+                <span class="detail-label"><mat-icon>token</mat-icon> SFTs en wallet</span>
+                <span class="detail-value badge-sfts">{{ detallesBoleto?.boletosRestantes }} SFT(s)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ACCESO INVÁLIDO -->
+          <div class="result-box invalido" *ngIf="resultadoValidacion === 'invalido'">
+            <mat-icon class="huge-icon">cancel</mat-icon>
+            <h3>{{ mensajeValidacion }}</h3>
+            <p class="invalido-hint">Verifica que el código QR corresponda a un boleto válido en la red Sepolia.</p>
+          </div>
+
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </ng-container>
+
+</div>

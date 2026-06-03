@@ -1,0 +1,186 @@
+.mis-boletos-container { padding: 40px 10%; }
+
+.header-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.subtitle { color: #64748b; margin: 0; }
+
+/* ✅ SPINNER: wrapper relativo para el overlay */
+.boletos-wrapper { position: relative; min-height: 200px; }
+
+.boletos-wrapper.is-loading .tickets-grid {
+  filter: blur(4px);
+  opacity: 0.4;
+  pointer-events: none;
+  user-select: none;
+}
+
+.boletos-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  pointer-events: none;
+}
+
+.boletos-overlay p {
+  font-size: 0.95rem;
+  color: #475569;
+  margin: 0;
+  font-weight: 500;
+}
+
+.boletos-spinner {
+  width: 48px;
+  height: 48px;
+  border: 4px solid #cbd5e1;
+  border-top-color: #64748b;
+  border-radius: 50%;
+  animation: boletos-spin 0.9s linear infinite;
+}
+
+@keyframes boletos-spin { to { transform: rotate(360deg); } }
+
+/* Estado vacío */
+.vacio-msg {
+  text-align: center;
+  color: #94a3b8;
+  padding: 60px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.vacio-msg mat-icon { font-size: 48px; width: 48px; height: 48px; }
+.vacio-msg p { font-size: 1rem; margin: 0; }
+
+.tickets-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2rem;
+}
+
+.ticket-card {
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  padding: 0 !important;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.ticket-header { position: relative; }
+
+.ticket-header img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 20px 20px 0 0;
+}
+
+.security-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(0,0,0,0.65);
+  color: #4ade80;
+  font-size: 11px;
+  padding: 4px 8px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ticket-body { padding: 16px !important; }
+.ticket-body h3 { margin: 0 0 4px; font-size: 1.1rem; }
+.info { color: #64748b; font-size: 0.85rem; margin: 0 0 8px; }
+
+.boleto-num {
+  font-size: 0.8rem;
+  color: #7c3aed;
+  font-weight: 600;
+  margin: 0 0 12px;
+  background: #f5f3ff;
+  padding: 3px 8px;
+  border-radius: 8px;
+  display: inline-block;
+}
+
+.qr-container {
+  padding: 16px;
+  background: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-top: 2px dashed #e2e8f0;
+  border-bottom: 2px dashed #e2e8f0;
+  margin: 12px 0;
+}
+
+/* ✅ QR string truncado — limpio y compacto */
+.qr-string-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  background: #e2e8f0;
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s;
+  max-width: 100%;
+}
+.qr-string-row:hover { background: #cbd5e1; }
+.qr-string-row:active { background: #94a3b8; }
+
+.copy-icon {
+  font-size: 16px !important;
+  width: 16px !important;
+  height: 16px !important;
+  color: #7c3aed;
+  flex-shrink: 0;
+}
+
+.qr-code-text {
+  font-family: monospace;
+  font-size: 0.75rem;
+  color: #334155;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.copy-hint {
+  display: block;
+  text-align: center;
+  font-size: 0.78rem;
+  color: #16a34a;
+  margin-top: 6px;
+  font-weight: 600;
+}
+
+.ticket-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.owner-tag { font-size: 0.75rem; color: #94a3b8; }
+
+.badge {
+  background: #7c3aed;
+  color: white;
+  font-size: 0.75rem;
+  padding: 3px 10px;
+  border-radius: 20px;
+}

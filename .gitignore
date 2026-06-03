@@ -39,6 +39,18 @@ testem.log
 /typings
 __screenshots__/
 
+# Environment / secrets
+.env
+.env.local
+.env.*.local
+
 # System files
 .DS_Store
 Thumbs.db
+
+# Comprimidos del proyecto
+*.zip
+*.rar
+
+# Firebase cache
+.firebase/

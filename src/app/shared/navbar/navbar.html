@@ -1,0 +1,88 @@
+<mat-toolbar color="primary" class="main-navbar">
+  <span class="logo">TicketChain 🎟️</span>
+  <span style="flex: 1 1 auto;"></span>
+
+  <div class="nav-links">
+    <!-- ✅ Catálogo: visible para todos -->
+    <button mat-button routerLink="/" routerLinkActive="active-link"
+      [routerLinkActiveOptions]="{exact: true}">Catálogo</button>
+
+    <!-- ✅ Mis Boletos e Historial: solo para fans (wallet conectada, NO es staff puro) -->
+    <ng-container *ngIf="web3.account() && !web3.esStaff()">
+      <button mat-button routerLink="/mis-boletos" routerLinkActive="active-link">Mis Boletos</button>
+      <button mat-button routerLink="/historial"   routerLinkActive="active-link">Historial</button>
+    </ng-container>
+
+    <!-- ✅ Staff Control: visible solo si NO hay wallet conectada (staff no necesita wallet)
+         O si ya está autenticado como staff (puede tener wallet conectada como owner) -->
+    <button mat-button routerLink="/validador" routerLinkActive="active-link"
+      *ngIf="!web3.account() || web3.esStaff()">
+      <mat-icon style="font-size:16px;vertical-align:middle;">badge</mat-icon>
+      {{ web3.esStaff() ? 'Staff Control 🔒' : 'Staff Control' }}
+    </button>
+
+    <!-- ✅ Dashboard: visible solo si es el owner del contrato -->
+    <button mat-button routerLink="/admin" routerLinkActive="active-link"
+      *ngIf="web3.esOwner()">
+      <mat-icon style="font-size:16px;vertical-align:middle;">admin_panel_settings</mat-icon>
+      Dashboard
+    </button>
+  </div>
+
+  <!-- Wallet conectada → menú desplegable -->
+  <ng-container *ngIf="web3.account() as account; else notConnected">
+    <div class="wallet-info">
+      <div class="network-badge"
+        [class.network-wrong]="web3.chainId() !== null && web3.chainId() !== web3.SEPOLIA_CHAIN_ID">
+        {{ web3.chainId() === web3.SEPOLIA_CHAIN_ID ? 'Sepolia' : '⚠️ Red incorrecta' }}
+      </div>
+
+      <!-- Badge de rol activo -->
+      <div class="role-badge" *ngIf="web3.esOwner()">⭐ Owner</div>
+      <div class="role-badge staff" *ngIf="web3.esStaff() && !web3.esOwner()">🔒 Staff</div>
+
+      <button mat-stroked-button class="wallet-btn" [matMenuTriggerFor]="walletMenu">
+        <mat-icon>account_balance_wallet</mat-icon>
+        {{ account.slice(0, 6) }}...{{ account.slice(-4) }}
+        <mat-icon style="font-size:16px;margin-left:4px;">expand_more</mat-icon>
+      </button>
+
+      <mat-menu #walletMenu="matMenu" class="wallet-menu">
+        <div class="menu-header" (click)="$event.stopPropagation()">
+          <p class="menu-addr-label">Wallet conectada</p>
+          <code class="menu-addr">{{ account }}</code>
+          <!-- Rol dentro del menú -->
+          <p class="menu-rol" *ngIf="web3.esOwner()">⭐ Owner del contrato</p>
+          <p class="menu-rol staff-rol" *ngIf="web3.esStaff() && !web3.esOwner()">🔒 Staff autenticado</p>
+          <p class="menu-rol fan-rol" *ngIf="!web3.esOwner() && !web3.esStaff()">👤 Fan</p>
+        </div>
+
+        <mat-divider></mat-divider>
+
+        <button mat-menu-item (click)="copiarDireccion()">
+          <mat-icon>content_copy</mat-icon> Copiar dirección
+        </button>
+        <button mat-menu-item (click)="verEnEtherscan()">
+          <mat-icon>travel_explore</mat-icon> Ver en Etherscan
+        </button>
+
+        <mat-divider></mat-divider>
+        <!-- ✅ Cerrar sesión staff (solo si es staff) -->
+        <button mat-menu-item (click)="cerrarSesionStaff()" *ngIf="web3.esStaff() && !web3.esOwner()" class="menu-disconnect">
+          <mat-icon>badge</mat-icon> Salir de Staff
+        </button>
+
+        <mat-divider></mat-divider>
+        <button mat-menu-item (click)="desconectar()" class="menu-disconnect">
+          <mat-icon>logout</mat-icon> Desconectar wallet
+        </button>
+      </mat-menu>
+    </div>
+  </ng-container>
+
+  <ng-template #notConnected>
+    <button mat-flat-button color="accent" class="connect-btn" (click)="conectarWallet()">
+      Conectar MetaMask
+    </button>
+  </ng-template>
+</mat-toolbar>

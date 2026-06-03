@@ -1,6 +1,6 @@
 {
   "hosting": {
-    "public": "dist/angular-hardhat-starter-dapp/browser",
+    "public": "dist/ticketchain/browser",
     "ignore": [
       "firebase.json",
       "**/.*",

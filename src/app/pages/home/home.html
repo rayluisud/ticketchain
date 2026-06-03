@@ -1,0 +1,106 @@
+<div class="home-wrapper">
+  <div class="hero-section">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-chip">🔗 Powered by Ethereum · Sepolia Testnet</div>
+      <h1>Tu boleto, tu <span>propiedad.</span><br>Sin bots. Sin fraude.</h1>
+      <p>Cada entrada es un token único en la blockchain —
+        nadie puede falsificarla, duplicarla ni revendértela
+        más cara de lo que vale.</p>
+    </div>
+  </div>
+
+  <!-- ✅ Banner de red incorrecta -->
+  <div class="wrong-network-banner" *ngIf="web3.account() && web3.chainId() !== null && web3.chainId() !== web3.SEPOLIA_CHAIN_ID">
+    <mat-icon>warning</mat-icon>
+    <span>Estás en una red incorrecta. Cambia MetaMask a <strong>Sepolia Testnet</strong> para poder comprar.</span>
+  </div>
+
+  <div class="catalog-section">
+    <div class="section-header">
+      <h2>Conciertos Destacados en México</h2>
+    </div>
+
+    <!-- ✅ Contenedor relativo para el overlay de carga -->
+    <div class="catalog-wrapper" [class.is-loading]="cargandoCatalogo">
+
+      <!-- Overlay con spinner encima del grid difuminado -->
+      <div class="catalog-overlay" *ngIf="cargandoCatalogo">
+        <div class="overlay-spinner"></div>
+        <p>Consultando disponibilidad en Sepolia...</p>
+      </div>
+
+    <div class="event-grid">
+      <mat-card class="event-card" *ngFor="let evento of eventos"
+        [class.sold-out-card]="evento.boletosDisponibles === 0">
+
+        <div class="card-img-container">
+          <img [src]="evento.imagen" [alt]="evento.titulo">
+          <div class="date-badge">
+            <span class="day">{{ evento.dia }}</span>
+            <span class="month">{{ evento.mes }}</span>
+          </div>
+          <div class="sold-out-overlay" *ngIf="evento.boletosDisponibles === 0">
+            <span>AGOTADO</span>
+          </div>
+        </div>
+
+        <mat-card-header>
+          <mat-card-title>{{ evento.titulo }}</mat-card-title>
+          <mat-card-subtitle>
+            <mat-icon inline style="font-size:16px;width:16px;height:16px;">location_on</mat-icon>
+            {{ evento.lugar }}
+          </mat-card-subtitle>
+        </mat-card-header>
+
+        <mat-card-content>
+          <div class="info-row">
+            <mat-chip-set>
+              <mat-chip class="price-chip">{{ evento.precioETH }} ETH</mat-chip>
+            </mat-chip-set>
+            <span class="availability"
+              [ngClass]="{ 'low-stock': evento.boletosDisponibles > 0 && evento.boletosDisponibles < 50, 'sold-out': evento.boletosDisponibles === 0 }">
+              <mat-icon style="font-size:18px;width:18px;height:18px;">
+                {{ evento.boletosDisponibles === 0 ? 'cancel' : 'local_activity' }}
+              </mat-icon>
+              {{ evento.boletosDisponibles === 0 ? 'Agotado' : 'Quedan ' + evento.boletosDisponibles }}
+            </span>
+          </div>
+
+          <div class="quantity-row" *ngIf="evento.boletosDisponibles > 0">
+            <span class="qty-label">Cantidad:</span>
+            <div class="qty-control">
+              <button class="qty-btn" (click)="cambiarCantidad(evento.id, -1, evento.boletosDisponibles)"
+                [disabled]="(cantidadSeleccionada[evento.id] ?? 1) <= 1 || comprando[evento.id]">−</button>
+              <span class="qty-value">{{ cantidadSeleccionada[evento.id] ?? 1 }}</span>
+              <button class="qty-btn" (click)="cambiarCantidad(evento.id, +1, evento.boletosDisponibles)"
+                [disabled]="(cantidadSeleccionada[evento.id] ?? 1) >= (limitesPorPersona[evento.id] ?? 4) || (cantidadSeleccionada[evento.id] ?? 1) >= evento.boletosDisponibles || comprando[evento.id]">+</button>
+            </div>
+            <span class="qty-max">máx. {{ limitesPorPersona[evento.id] }}</span>
+            <span class="qty-total" *ngIf="(cantidadSeleccionada[evento.id] ?? 1) > 1">
+              = {{ precioTotal(evento.precioETH, evento.id) }} ETH
+            </span>
+          </div>
+        </mat-card-content>
+
+        <mat-card-actions>
+          <button mat-flat-button class="buy-btn"
+            [class.sold-out-btn]="evento.boletosDisponibles === 0"
+            [class.loading-btn]="comprando[evento.id]"
+            [disabled]="evento.boletosDisponibles === 0 || comprando[evento.id]"
+            (click)="comprarBoleto(evento.id, evento.precioETH, evento.boletosDisponibles)">
+
+            <!-- ✅ SPINNER: icono giratorio mientras se procesa -->
+            <mat-icon *ngIf="comprando[evento.id]" class="spin-icon">sync</mat-icon>
+            <span *ngIf="comprando[evento.id]">Procesando...</span>
+            <span *ngIf="!comprando[evento.id]">
+              {{ evento.boletosDisponibles === 0 ? '🚫 Agotado' : 'Comprar ahora' }}
+            </span>
+          </button>
+        </mat-card-actions>
+
+      </mat-card>
+    </div>
+    </div><!-- /catalog-wrapper -->
+  </div>
+</div>

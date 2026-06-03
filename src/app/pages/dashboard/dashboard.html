@@ -1,0 +1,92 @@
+<div class="dashboard-container">
+  <div class="dashboard-header">
+    <h1>Panel de Administración 🔐</h1>
+    <p>Gestión de Tesorería y Auditoría de Smart Contract en la red Sepolia.</p>
+  </div>
+
+  <div *ngIf="!web3.account()" class="no-wallet-banner">
+    <mat-icon>account_balance_wallet</mat-icon>
+    <p>Conecta tu wallet MetaMask para ver los datos del contrato.</p>
+  </div>
+
+  <div class="dashboard-grid" *ngIf="web3.account()">
+
+    <!-- Estado del contrato -->
+    <mat-card class="admin-card">
+      <mat-card-header>
+        <mat-card-title>Estado del Contrato</mat-card-title>
+      </mat-card-header>
+      <mat-card-content style="padding-top: 20px;">
+        <div class="status-info">
+          <p><strong>Versión del Contrato:</strong> {{ versionContrato }}</p>
+          <p><strong>Dirección:</strong><br><code class="address-code">{{ web3.contractAddressTicketChain }}</code></p>
+          <p>
+            <strong>Balance Recaudado:</strong>
+            <span *ngIf="cargando" style="color:#94a3b8"> Cargando...</span>
+            <span *ngIf="!cargando"> {{ balanceContrato }} ETH</span>
+          </p>
+          <p><strong>Red activa:</strong> <span style="color: #16a34a;">● {{ redActiva }}</span></p>
+          <!-- ✅ Muestra si eres owner o no -->
+          <p>
+            <strong>Tu rol:</strong>
+            <span *ngIf="esOwner" class="role-owner">⭐ Owner del contrato</span>
+            <span *ngIf="!esOwner && ownerContrato" class="role-user">👤 Usuario (solo lectura)</span>
+          </p>
+        </div>
+        <button mat-stroked-button (click)="obtenerDatosDashboard()" style="margin-top:12px;" [disabled]="cargando">
+          <mat-icon>refresh</mat-icon> Actualizar balance
+        </button>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Tesorería -->
+    <mat-card class="admin-card treasury-card">
+      <mat-card-header>
+        <mat-card-title class="treasury-title">Fondos del Smart Contract 🔐</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+
+        <div class="treasury-explainer">
+          <mat-icon class="explainer-icon">info_outline</mat-icon>
+          <p>
+            Cada vez que un usuario compra un boleto, el ETH queda retenido dentro del Smart Contract.
+            <strong>Solo el owner puede retirarlo.</strong>
+          </p>
+        </div>
+
+        <div class="balance-highlight">
+          <span class="balance-label">Balance acumulado</span>
+          <span class="balance-amount" *ngIf="!cargando">{{ balanceContrato }} ETH</span>
+          <span class="balance-amount" *ngIf="cargando" style="color:#94a3b8">...</span>
+        </div>
+
+        <!-- ✅ Mensaje diferente para owner vs usuario -->
+        <div *ngIf="!esOwner && ownerContrato" class="not-owner-msg">
+          <mat-icon>lock</mat-icon>
+          <span>Solo el owner del contrato puede retirar fondos.<br>
+            <code style="font-size:11px;">{{ ownerContrato.slice(0,10) }}...{{ ownerContrato.slice(-6) }}</code>
+          </span>
+        </div>
+
+        <p class="treasury-note" *ngIf="esOwner && !cargando && (balanceContrato === '0.0000' || balanceContrato === '0')">
+          Aún no hay fondos. Los ETH aparecerán aquí cuando se vendan boletos.
+        </p>
+        <p class="treasury-note success" *ngIf="esOwner && !cargando && balanceContrato !== '0.0000' && balanceContrato !== '0' && balanceContrato !== '—'">
+          ✅ Fondos disponibles para retirar a tu wallet.
+        </p>
+
+      </mat-card-content>
+      <mat-card-actions style="padding: 0 16px 16px;">
+        <!-- ✅ Botón solo habilitado para el owner con balance > 0 -->
+        <button mat-flat-button color="warn"
+          (click)="retirarGanancias()"
+          [disabled]="!esOwner || cargando || balanceContrato === '0.0000' || balanceContrato === '0' || balanceContrato === '—'"
+          [matTooltip]="!esOwner ? 'Solo el owner puede retirar fondos' : ''">
+          <mat-icon>account_balance</mat-icon>
+          {{ esOwner ? 'Retirar Todos los Fondos' : '🔒 Solo disponible para el Owner' }}
+        </button>
+      </mat-card-actions>
+    </mat-card>
+
+  </div>
+</div>

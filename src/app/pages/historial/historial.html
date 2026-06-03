@@ -1,0 +1,63 @@
+<div class="historial-container">
+  <div class="page-header">
+    <div>
+      <h2>Historial de Compras 🧾</h2>
+      <p>Todas tus transacciones confirmadas en la red Sepolia.</p>
+    </div>
+    <button mat-stroked-button (click)="cargarHistorial()" [disabled]="cargando" *ngIf="web3.account()">
+      <mat-icon>refresh</mat-icon> Actualizar
+    </button>
+  </div>
+
+  <div class="no-wallet" *ngIf="!web3.account()">
+    <mat-icon>account_balance_wallet</mat-icon>
+    <p>Conecta tu wallet MetaMask para ver tu historial.</p>
+  </div>
+
+  <div class="cargando" *ngIf="cargando">
+    <mat-icon class="spin">sync</mat-icon>
+    <p>Consultando eventos en la blockchain de Sepolia...</p>
+  </div>
+
+  <div class="vacio" *ngIf="!cargando && web3.account() && transacciones.length === 0">
+    <mat-icon>receipt_long</mat-icon>
+    <p>Aún no tienes compras registradas en este contrato.</p>
+  </div>
+
+  <div class="tx-lista" *ngIf="!cargando && transacciones.length > 0">
+
+    <!-- ✅ FIX: totalGastado se calcula en el .ts, no en el template -->
+    <div class="resumen-row">
+      <span>{{ transacciones.length }} transacción(es) encontrada(s)</span>
+      <span class="total-gastado">Total gastado: {{ totalGastado }} ETH</span>
+    </div>
+
+    <mat-card class="tx-card" *ngFor="let tx of transacciones">
+      <div class="tx-body">
+        <div class="tx-icono">
+          <mat-icon>confirmation_number</mat-icon>
+        </div>
+        <div class="tx-info">
+          <p class="tx-evento">{{ tx.evento }}</p>
+          <p class="tx-meta">
+            <mat-icon style="font-size:14px;vertical-align:middle;">calendar_today</mat-icon>
+            {{ tx.fecha }}
+            &nbsp;•&nbsp;
+            <strong>{{ tx.cantidad }} boleto(s)</strong>
+          </p>
+          <p class="tx-hash">
+            <mat-icon style="font-size:13px;vertical-align:middle;">tag</mat-icon>
+            <code>{{ tx.hash.slice(0,12) }}...{{ tx.hash.slice(-8) }}</code>
+          </p>
+        </div>
+        <div class="tx-derecha">
+          <span class="tx-monto">{{ tx.montoETH }} ETH</span>
+          <a [href]="tx.etherscanUrl" target="_blank" mat-stroked-button class="etherscan-btn">
+            <mat-icon>open_in_new</mat-icon> Etherscan
+          </a>
+        </div>
+      </div>
+    </mat-card>
+
+  </div>
+</div>

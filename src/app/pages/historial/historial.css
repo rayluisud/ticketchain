@@ -1,0 +1,36 @@
+.historial-container { max-width: 900px; margin: 40px auto; padding: 0 24px; }
+.page-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 32px; }
+.page-header h2 { font-size: 2rem; margin: 0 0 6px; color: #0f172a; }
+.page-header p  { color: #64748b; margin: 0; }
+
+.no-wallet, .cargando, .vacio {
+  text-align: center; padding: 60px 20px; color: #94a3b8;
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+}
+.no-wallet mat-icon, .cargando mat-icon, .vacio mat-icon { font-size: 48px; width: 48px; height: 48px; }
+.spin { animation: spin 1s linear infinite; }
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+.resumen-row {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 0.9rem; color: #64748b; margin-bottom: 16px; padding: 0 4px;
+}
+.total-gastado { font-weight: 700; color: #7c3aed; }
+
+.tx-lista { display: flex; flex-direction: column; gap: 12px; }
+
+.tx-card { border-radius: 14px; border: 1px solid #e2e8f0; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+.tx-body { display: flex; align-items: center; gap: 16px; padding: 16px 20px; }
+.tx-icono {
+  width: 48px; height: 48px; border-radius: 50%;
+  background: #ede9fe; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.tx-icono mat-icon { color: #7c3aed; }
+.tx-info { flex: 1; }
+.tx-evento { margin: 0 0 4px; font-size: 1rem; font-weight: 700; color: #1e293b; }
+.tx-meta { margin: 0 0 4px; font-size: 0.85rem; color: #64748b; display: flex; align-items: center; gap: 4px; }
+.tx-hash { margin: 0; font-size: 0.8rem; color: #94a3b8; display: flex; align-items: center; gap: 4px; }
+.tx-hash code { font-family: monospace; background: #f1f5f9; padding: 1px 5px; border-radius: 4px; }
+.tx-derecha { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; flex-shrink: 0; }
+.tx-monto { font-size: 1.15rem; font-weight: 800; color: #0f172a; }
+.etherscan-btn { font-size: 0.8rem !important; padding: 4px 10px !important; color: #3b82f6 !important; border-color: #3b82f6 !important; }

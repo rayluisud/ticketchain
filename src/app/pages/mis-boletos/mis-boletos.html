@@ -1,0 +1,64 @@
+<div class="mis-boletos-container">
+  <div class="header-section">
+    <div>
+      <h2>Mi Billetera de Accesos 🎟️</h2>
+      <p class="subtitle">Tus SFTs están asegurados por la inmutabilidad de la blockchain.</p>
+    </div>
+    <button mat-stroked-button color="primary" (click)="verEnEtherscan()" *ngIf="web3.account()">
+      <mat-icon>travel_explore</mat-icon> Ver en Etherscan
+    </button>
+  </div>
+
+  <!-- ✅ SPINNER: mismo patrón blur que el catálogo -->
+  <div class="boletos-wrapper" [class.is-loading]="cargando">
+
+    <div class="boletos-overlay" *ngIf="cargando">
+      <div class="boletos-spinner"></div>
+      <p>Consultando tus SFTs en Sepolia...</p>
+    </div>
+
+    <div *ngIf="!cargando && misBoletosIndividuales.length === 0" class="vacio-msg">
+      <mat-icon>confirmation_number</mat-icon>
+      <p>No tienes boletos en esta wallet.</p>
+    </div>
+
+    <div class="tickets-grid">
+      <mat-card class="ticket-card" *ngFor="let boleto of misBoletosIndividuales">
+        <div class="ticket-header">
+          <img [src]="boleto.img" alt="cover">
+          <div class="security-badge"><mat-icon>gpp_good</mat-icon> Reventa Controlada</div>
+        </div>
+
+        <mat-card-content class="ticket-body">
+          <h3>{{ boleto.titulo }}</h3>
+          <p class="info">{{ boleto.fecha }} • {{ boleto.lugar }}</p>
+          <p class="boleto-num">Boleto #{{ boleto.numeroBoleto }} de {{ boleto.totalBoletos }}</p>
+
+          <div class="qr-container">
+            <qrcode [qrdata]="boleto.qrData" [width]="180" [errorCorrectionLevel]="'M'"></qrcode>
+
+            <!-- ✅ QR string truncado visualmente, completo al copiar -->
+            <div class="qr-string-row" (click)="copiarQR(boleto.qrData)" title="Click para copiar el código completo">
+              <mat-icon class="copy-icon">content_copy</mat-icon>
+              <!-- Muestra solo inicio...final — el token completo se copia al hacer click -->
+              <code class="qr-code-text">
+                {{ boleto.qrData.slice(0, 10) }}...{{ boleto.qrData.slice(-10) }}
+              </code>
+            </div>
+            <span class="copy-hint" *ngIf="boleto.copiado">¡Código copiado! ✅</span>
+          </div>
+
+          <div class="ticket-footer">
+            <span class="owner-tag">Dueño: {{ web3.account()?.slice(0,6) }}...{{ web3.account()?.slice(-4) }}</span>
+            <span class="badge">SFT #{{ boleto.id }}</span>
+          </div>
+
+          <button mat-flat-button color="accent" style="width:100%; margin-top: 10px;" (click)="transferir(boleto)">
+            <mat-icon>send</mat-icon> Transferir este Boleto
+          </button>
+        </mat-card-content>
+      </mat-card>
+    </div>
+
+  </div><!-- /boletos-wrapper -->
+</div>

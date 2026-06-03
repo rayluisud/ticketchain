@@ -57,9 +57,10 @@
     width: 100%;
     min-height: 100%;
     display: flex;
-    justify-content: center;
-    align-items: left;
-    padding: 1rem;
+    flex-direction: column;
+    /* justify-content: center;  <-- Asegúrate de QUITAR ESTO si estaba */
+    /* align-items: left;        <-- Asegúrate de QUITAR ESTO si estaba */
+    padding: 0; /* <-- Esto es lo importante, sin padding */
     box-sizing: inherit;
     position: relative;
   }

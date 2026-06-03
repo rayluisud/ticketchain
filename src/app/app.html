@@ -1,43 +1,5 @@
+<app-navbar></app-navbar>
 
-
-<main class="main">
-    <div style="text-align:left"><img src="images/logoTecNM.png" width="90%"></div>
-    <div class="content">
-      <div style="text-align:center">
-        <h1>Plantilla de aplicación DApp</h1>
-        <h2>Angular 20 + Ethers.js</h2>
-        <p><a href="https://angular-ethers-starter.web.app">https://angular-ethers-starter.web.app</a></p>
-        <hr/>
-        <h3>Tecnol&oacute;gico Nacional de M&eacute;xico, Campus Veracruz</h3>
-        <h3>MSI. Genaro M&eacute;ndez</h3>
-        <h4>Materia: Transacciones computacionales con Blockchain</h4>
-        <h4>Mayo 2026</h4>
-        <p>Proyecto en Bitbucket</p>
-        <p><a href="https://bitbucket.org/tecnmver/angular-hardhat-starter-dapp.git/src">https://bitbucket.org/tecnmver/angular-hardhat-starter-dapp.git/src</a></p>
-        <p>
-        <p><code>git clone https://bitbucket.org/tecnmver/angular-hardhat-starter-dapp.git</code></p>
-        <p>Aplicación referencia Counter en: <a href="http://genaromendez.com">http://genaromendez.com</a></p>
-        <br/>
-        <hr/>
-        @if (web3.account()) {
-          <h3>1. Ejemplo de lectura de saldo en ETH.</h3>  
-          <p>Cuenta conectada: <b>{{ web3.account() }} </b></p> 
-          <p>{{ web3.balance() }}</p>
-          <hr/>
-          <h3>2. Ejemplo de lectura de un Token ERC20</h3>
-          <p>Lectura de Token ERC20 en: {{ web3.contractAddressITV }}</p>
-          <p>{{ web3.balanceToken() }}</p>
-          <hr/>
-          <h3>3. Ejemplo de lectura, escritura y captura de eventos de un Smart Contract</h3>
-          <p>Contrato Counter en : {{web3.contractAddressContador}}</p>
-          <p>{{web3.contador()}}</p>
-          <p><button [disabled]="isClickedInc" (click)="incrementar()">Incrementar</button></p>
-        } @else {
-          <p><button (click)="web3.connectWallet()">Conectar Wallet</button></p>
-        }  
-      </div>
-    </div>
-    <div style="text-align:left"><img src="images/logoITV.png" width="90%"></div>
+<main>
+  <router-outlet></router-outlet>
 </main>
-
-<router-outlet />

@@ -1,0 +1,26 @@
+.nf-container {
+  min-height: calc(100vh - 64px);
+  display: flex; align-items: center; justify-content: center;
+  background: #f8fafc;
+}
+.nf-content {
+  text-align: center; padding: 40px 20px;
+}
+.nf-code {
+  font-size: 8rem; font-weight: 800; color: #e2e8f0;
+  line-height: 1; letter-spacing: -4px; margin-bottom: 8px;
+}
+.nf-icon {
+  font-size: 4rem; margin-bottom: 24px;
+}
+.nf-content h1 {
+  font-size: 1.8rem; font-weight: 700; color: #0f172a; margin: 0 0 12px;
+}
+.nf-content p {
+  font-size: 1rem; color: #64748b; margin: 0 0 32px; line-height: 1.6;
+}
+.nf-btn {
+  background-color: #0f172a !important; color: white !important;
+  padding: 12px 28px !important; border-radius: 12px !important;
+  font-size: 1rem !important; font-weight: 600 !important;
+}

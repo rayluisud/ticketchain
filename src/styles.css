@@ -1,1 +1,23 @@
-/* You can add global styles to this file, and also import other style files */
+/* Escala tipográfica elegante */
+html { font-size: 14px; }
+
+/* Tarjetas modernas con sombra suave */
+.mat-mdc-card {
+  border-radius: 20px !important;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05) !important;
+  border: 1px solid #e2e8f0 !important;
+  transition: transform 0.3s ease;
+}
+
+/* Botones con estilo SaaS */
+.mat-mdc-button-base {
+  border-radius: 10px !important;
+  padding: 0 20px !important;
+  font-weight: 600 !important;
+}
+
+/* ✅ Estilos globales para los toasts (MatSnackBar) */
+.snack-ok   .mdc-snackbar__surface { background: #166534 !important; color: #fff !important; }
+.snack-err  .mdc-snackbar__surface { background: #991b1b !important; color: #fff !important; }
+.snack-info .mdc-snackbar__surface { background: #1e3a5f !important; color: #fff !important; }
+.mdc-snackbar__label { font-size: 14px !important; }
